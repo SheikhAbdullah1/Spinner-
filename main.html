@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UN SDG 17 Colors Spinner</title>
+    <style>
+        :root {
+            /* Exact 17 UN SDG Colors from image_7bfac3.png */
+            --sdg-1: #E5243B; /* No Poverty */
+            --sdg-2: #DDA63A; /* Zero Hunger */
+            --sdg-3: #4C9F38; /* Good Health */
+            --sdg-4: #C5192D; /* Quality Education */
+            --sdg-5: #FF3A21; /* Gender Equality */
+            --sdg-6: #26BDE2; /* Clean Water */
+            --sdg-7: #FCC30B; /* Affordable & Clean Energy */
+            --sdg-8: #A21942; /* Decent Work */
+            --sdg-9: #FD6925; /* Industry, Innovation */
+            --sdg-10: #DD1367; /* Reduced Inequalities */
+            --sdg-11: #FD9D24; /* Sustainable Cities */
+            --sdg-12: #BF8B2E; /* Responsible Consumption */
+            --sdg-13: #3F7E44; /* Climate Action */
+            --sdg-14: #0A97D9; /* Life Below Water */
+            --sdg-15: #56C02B; /* Life On Land */
+            --sdg-16: #00689D; /* Peace, Justice */
+            --sdg-17: #19486A; /* Partnerships */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: white;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .spinner-container {
+            position: relative;
+            width: 380px;
+            height: 380px;
+            margin-top: 20px;
+            border-radius: 50%;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15), inset 0 0 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Outer border ring for premium look */
+        .spinner-container::before {
+            content: '';
+            position: absolute;
+            width: 102%;
+            height: 102%;
+            border-radius: 50%;
+            border: 4px solid #ffffff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Rotating Wheel with exactly 17 color segments */
+        .colored-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            /* 360 degrees divided by 17 segments = ~21.176 degrees per segment */
+            background: conic-gradient(var(--sdg-1) 0deg 21.18deg,
+                    var(--sdg-2) 21.18deg 42.35deg,
+                    var(--sdg-3) 42.35deg 63.53deg,
+                    var(--sdg-4) 63.53deg 84.71deg,
+                    var(--sdg-5) 84.71deg 105.88deg,
+                    var(--sdg-6) 105.88deg 127.06deg,
+                    var(--sdg-7) 127.06deg 148.24deg,
+                    var(--sdg-8) 148.24deg 169.41deg,
+                    var(--sdg-9) 169.41deg 190.59deg,
+                    var(--sdg-10) 190.59deg 211.76deg,
+                    var(--sdg-11) 211.76deg 232.94deg,
+                    var(--sdg-12) 232.94deg 254.12deg,
+                    var(--sdg-13) 254.12deg 275.29deg,
+                    var(--sdg-14) 275.29deg 296.47deg,
+                    var(--sdg-15) 296.47deg 317.65deg,
+                    var(--sdg-16) 317.65deg 338.82deg,
+                    var(--sdg-17) 338.82deg 360deg);
+            transform: rotate(0deg);
+        }
+
+        /* Top Anchor / Pointer Stopper */
+        .top-anchor {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 32px;
+            height: 45px;
+            background: #d4ca06;
+            z-index: 10;
+            clip-path: polygon(50% 100%, 0 0, 100% 0);
+            /* Creates a sharp triangle pointer */
+            filter: drop-shadow(0px 4px 5px rgba(70, 66, 66, 0.2));
+            transform-origin: top center;
+            transition: transform 0.1s ease;
+        }
+
+        /* Visual effect when the wheel is hitting the anchor */
+        .top-anchor.clicking {
+            animation: anchor-wiggle 0.15s ease infinite;
+        }
+
+        @keyframes anchor-wiggle {
+            0% {
+                transform: translateX(-50%) rotate(0deg);
+            }
+
+            50% {
+                transform: translateX(-50%) rotate(-8deg);
+            }
+
+            100% {
+                transform: translateX(-50%) rotate(4deg);
+            }
+        }
+
+        /* Static Central Circle for Logo */
+        .center-logo-area {
+            position: absolute;
+            width: 62%;
+            height: 62%;
+            background-color: white;
+            border-radius: 50%;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1), inset 0 2px 8px rgba(0, 0, 0, 0.07);
+            border: 6px solid #ffffff;
+        }
+
+        .logo-placeholder {
+            max-width: 85%;
+            max-height: 85%;
+            object-fit: contain;
+        }
+
+        /* Premium Button Design */
+        .action-button {
+            margin-top: 35px;
+            padding: 16px 50px;
+            background: linear-gradient(135deg, #19486A 0%, #0A97D9 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(10, 151, 217, 0.3);
+        }
+
+        .action-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(10, 151, 217, 0.4);
+        }
+
+        .action-button:active {
+            transform: translateY(1px);
+        }
+
+        .action-button:disabled {
+            background: #bdc3c7;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .sdg-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #7f8c8d;
+            letter-spacing: 2px;
+            margin-top: 25px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="wrapper">
+        <div class="spinner-container">
+            <!-- Top sharp anchor point -->
+            <div class="top-anchor" id="anchor"></div>
+
+            <!-- Multi-colored 17 segments ring -->
+            <div class="colored-ring" id="coloredRing"></div>
+
+            <!-- White Center hole for your logo -->
+            <div class="center-logo-area">
+                <!-- image_7bfac3.png me maujood logo lagane ke liye src badlein -->
+                <img src="YOUR_LOGO_HERE.png" alt="Logo" class="logo-placeholder"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div style="font-size: 14px; color: #95a5a6; font-weight: 600; text-align: center; display: none;">
+                    LOGO<br>
+                    <span style="font-size: 10px; font-weight: normal;">Place Image</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- <div class="sdg-title">Sustainable Development Goals</div> -->
+        <button class="action-button" id="actionBtn" onclick="spinWheel()">SPIN WHEEL</button>
+    </div>
+
+    <script>
+        const ring = document.getElementById('coloredRing');
+        const btn = document.getElementById('actionBtn');
+        const anchor = document.getElementById('anchor');
+
+        let isSpinning = false;
+        let currentRotation = 0;
+
+        function spinWheel() {
+            if (isSpinning) return;
+
+            isSpinning = true;
+            btn.disabled = true;
+            btn.textContent = 'SPINNING...';
+
+            // 1. Random duration produce karein (5 to 10 seconds)
+            const spinTime = Math.floor(Math.random() * (10000 - 5000 + 1)) + 5000;
+
+            // 2. Anchor click effect activate krein
+            anchor.classList.add('clicking');
+
+            // 3. Multi-rotation degrees set karein taake wheel tez ghoome
+            // 5-10 seconds chalane ke liye 5 se 8 full rotations minimum chahiye
+            const extraRotations = Math.floor(Math.random() * 5) + 5;
+            const targetRotation = currentRotation + (extraRotations * 360) + Math.floor(Math.random() * 360);
+            currentRotation = targetRotation;
+
+            // 4. Smooth easing aur custom seconds lagaein css dynamically me
+            ring.style.transition = `transform ${spinTime / 1000}s cubic-bezier(0.1, 0.8, 0.1, 1)`;
+            ring.style.transform = `rotate(${targetRotation}deg)`;
+
+            // 5. Wheel rukne se thora pehle anchor ka wiggle effect off krne k liye timer
+            setTimeout(() => {
+                anchor.classList.remove('clicking');
+            }, spinTime - 1200);
+
+            // 6. Jab poori tarah ruk jaye tou button reset krein
+            setTimeout(() => {
+                isSpinning = false;
+                btn.disabled = false;
+                btn.textContent = 'SPIN WHEEL';
+            }, spinTime);
+        }
+    </script>
+
+</body>
+
+</html>
